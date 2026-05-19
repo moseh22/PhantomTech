@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantom Tech - Deployment Invoice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #00d9ff;
+            --accent-cyber: #00ff88;
+            --accent-pink: #ff006e;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --card-bg: rgba(30, 41, 59, 0.7);
+        }
+
+        body {
+            font-family: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0a0e27 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .invoice-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+        }
+
+        .brand-meta h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-meta p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .invoice-meta {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+        }
+
+        .invoice-meta h2 {
+            color: var(--accent);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .invoice-meta p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Manifest Table Layout */
+        .manifest-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .manifest-table th {
+            text-align: left;
+            padding: 12px;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 1px solid var(--border);
+        }
+
+        .manifest-table td {
+            padding: 16px 12px;
+            border: 1px solid var(--border);
+            font-size: 15px;
+        }
+
+        .manifest-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .item-classification {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .class-goods { background: rgba(0, 217, 255, 0.15); color: var(--accent); }
+        .class-services { background: rgba(255, 107, 53, 0.15); color: #ff6b35; }
+
+        .totals-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            margin-bottom: 40px;
+            padding-top: 10px;
+        }
+
+        .total-row {
+            display: flex;
+            width: 300px;
+            justify-content: space-between;
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .total-row.grand-total {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .total-row.grand-total span:last-child {
+            color: var(--accent-cyber);
+        }
+
+        /* Transaction / Gateway Configuration Blocks */
+        .payment-gateway-box {
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+        }
+
+        .payment-gateway-box h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .payment-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .method-card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .method-card:hover {
+            border-color: var(--accent);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        .method-card.selected {
+            border-color: var(--accent-cyber);
+            background: rgba(0, 255, 136, 0.05);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .method-title {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .method-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .payment-instructions-panel {
+            background: #0b1329;
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .payment-instructions-panel.active {
+            display: block;
+        }
+
+        .instruction-line {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .instruction-line strong {
+            color: var(--accent);
+        }
+
+        .action-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyber);
+            color: var(--primary);
+            border: none;
+            flex-grow: 2;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            flex-grow: 1;
+        }
+
+        .btn-secondary:hover {
+            border-color: white;
+            color: white;
+        }
+
+        .empty-invoice-state {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 600px) {
+            .invoice-header { flex-direction: column; gap: 20px; }
+            .invoice-meta { text-align: left; }
+            .total-row { width: 100%; }
+            .action-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <div class="invoice-container">
+        <div class="invoice-header">
+            <div class="brand-meta">
+                <h1>PHANTOM TECH LABS</h1>
+                <p>High-Tier Hardware Engineering & PC Maintenance</p>
+                <p style="font-size: 12px; margin-top:2px;">Times Tower, Nairobi, Kenya</p>
+            </div>
+            <div class="invoice-meta">
+                <h2>INVOICE MANIFEST</h2>
+                <p>ID: <span id="invoiceIdField">#PT-Pending</span></p>
+                <p>Date: <span id="invoiceDateField">--/--/----</span></p>
+                <p>Status: <span style="color: var(--accent-pink); font-weight: bold;">UNPAID</span></p>
+            </div>
+        </div>
+
+        <div id="invoiceTableWrapper">
+            <table class="manifest-table">
+                <thead>
+                    <tr>
+                        <th>Asset Description</th>
+                        <th style="width: 120px; text-align: right;">Unit Type</th>
+                        <th style="width: 150px; text-align: right;">Price (KES)</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceItemsContainer">
+                    </tbody>
+            </table>
+
+            <div class="totals-section">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotalField">KES 0.00</span>
+                </div>
+                <div class="total-row">
+                    <span>System VAT (0%):</span>
+                    <span>KES 0.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total Due:</span>
+                    <span id="grandTotalField">KES 0.00</span>
+                </div>
+            </div>
+
+            <div class="payment-gateway-box">
+                <h3>Select Regional Payment Gateway (Kenya)</h3>
+                <div class="payment-methods-grid">
+                    <div class="method-card" id="method-mpesa" onclick="selectPaymentGateway('mpesa')">
+                        <div class="method-title">🟢 M-Pesa</div>
+                        <div class="method-desc">Direct mobile money transfer immediately credited to system ledger.</div>
+                    </div>
+                    <div class="method-card" id="method-kcb" onclick="selectPaymentGateway('kcb')">
+                        <div class="method-title">🏦 KCB Bank</div>
+                        <div class="method-desc">Secure electronic fund transfer via KCB Bank Kenya network pipeline.</div>
+                    </div>
+                    <div class="method-card" id="method-paypal" onclick="selectPaymentGateway('paypal')">
+                        <div class="method-title">💳 PayPal</div>
+                        <div class="method-desc">Global remittance. Converts KES dynamically to USD for international verification.</div>
+                    </div>
+                </div>
+
+                <div class="payment-instructions-panel" id="instructionsPanel">
+                    </div>
+
+                <div class="action-container">
+                    <a href="homepage.html" class="btn btn-secondary">Abortion / Back to Grid</a>
+                    <button class="btn btn-primary" onclick="processPaymentVerification()">Confirm Settlement & Transmit</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="emptyStateWrapper" class="empty-invoice-state" style="display: none;">
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">No deployment parameters found. Your system cart context is unseeded.</p>
+            <a href="homepage.html" class="btn btn-primary" style="display: inline-block;">Return to Catalog Core</a>
+        </div>
+    </div>
+
+    <script>
+        // Global variables initialized
+        let activeTotalKCB = 0;
+        let selectedGateway = '';
+
+        // Dynamic Initialization Functions
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set Dynamic Identifiers
+            document.getElementById('invoiceIdField').textContent = '#PT-' + Math.floor(100000 + Math.random() * 900000);
+            const rawDate = new Date();
+            document.getElementById('invoiceDateField').textContent = rawDate.toLocaleDateString('en-GB');
+
+            // Pull parameters from homepage cart transmission array
+            // homepage must load `clientCart` or pass array into 'activeInvoiceItems'
+            const checkoutQueue = JSON.parse(localStorage.getItem('activeInvoiceQueue')) || [];
+
+            if(checkoutQueue.length === 0) {
+                document.getElementById('invoiceTableWrapper').style.display = 'none';
+                document.getElementById('emptyStateWrapper').style.display = 'block';
+                return;
+            }
+
+            const container = document.getElementById('invoiceItemsContainer');
+            let aggregateSum = 0;
+
+            checkoutQueue.forEach(item => {
+                aggregateSum += Number(item.price);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 600;">${item.name}</div>
+                    </td>
+                    <td style="text-align: right; vertical-align: middle;">
+                        <span class="item-classification ${item.type === 'goods' ? 'class-goods' : 'class-services'}">
+                            ${item.type === 'goods' ? 'Hardware' : 'Service'}
+                        </span>
+                    </td>
+                    <td style="text-align: right; font-family: 'Courier New', monospace; font-weight: 700; vertical-align: middle;">
+                        ${Number(item.price).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                    </td>
+                `;
+                container.appendChild(row);
+            });
+
+            activeTotalKCB = aggregateSum;
+            document.getElementById('subtotalField').textContent = 'KES ' + aggregateSum.toLocaleString(undefined, {minimumFractionDigits: 2});
+            document.getElementById('grandTotalField').textContent = 'KES ' + aggregateSum.toLocaleString(undefined, {minimumFractionDigits: 2});
+        });
+
+        // Interactive Gateway State Allocation Selector
+        function selectPaymentGateway(gatewayId) {
+            selectedGateway = gatewayId;
+            
+            // Remove previous classes
+            document.querySelectorAll('.method-card').forEach(card => card.classList.remove('selected'));
+            document.getElementById(`method-${gatewayId}`).classList.add('selected');
+
+            const instructionBox = document.getElementById('instructionsPanel');
+            instructionBox.classList.add('active');
+
+            // Approximate evaluation rate exchange baseline for USD conversion engine
+            const usdConversionAmount = (activeTotalKCB / 132.50).toFixed(2);
+
+            if(gatewayId === 'mpesa') {
+                instructionBox.innerHTML = `
+                    <div class="instruction-line">⚡ <strong>Safaricom M-Pesa Deployment System:</strong></div>
+                    <div class="instruction-line">1. Open your Sim Toolkit or access M-Pesa application architecture.</div>
+                    <div class="instruction-line">2. Select <strong>Send Money</strong> framework options.</div>
+                    <div class="instruction-line">3. Enter Destination Phone Number: <strong>0113909834</strong> (Phantom Tech Admin)</div>
+                    <div class="instruction-line">4. Enter Exact Settlement Amount: <strong>KES ${activeTotalKCB.toLocaleString()}</strong></div>
+                    <div class="instruction-line">5. Input your secret validation PIN to confirm resource distribution.</div>
+                `;
+            } else if(gatewayId === 'kcb') {
+                instructionBox.innerHTML = `
+                    <div class="instruction-line">🏦 <strong>Kenya Commercial Bank (KCB) Remittance:</strong></div>
+                    <div class="instruction-line">1. Transfer via any banking application portal, Interbank RTGS, or agent node.</div>
+                    <div class="instruction-line">2. Destination Bank: <strong>KCB Bank Kenya</strong></div>
+                    <div class="instruction-line">3. Destination Account Number: <strong>0117438879</strong></div>
+                    <div class="instruction-line">4. Transfer Exact Valuation Sum: <strong>KES ${activeTotalKCB.toLocaleString()}</strong></div>
+                    <div class="instruction-line">5. Keep transactional telemetry ID sequence safe for validation logging.</div>
+                `;
+            } else if(gatewayId === 'paypal') {
+                instructionBox.innerHTML = `
+                    <div class="instruction-line">💳 <strong>International PayPal Transaction Matrix:</strong></div>
+                    <div class="instruction-line">1. Remit funds globally to designated account email identifier.</div>
+                    <div class="instruction-line">2. Destination Administrator Account: <strong>mosesmulwa69@gmail.com</strong></div>
+                    <div class="instruction-line">3. KES conversion metrics map equivalent sum to: <strong>$${usdConversionAmount} USD</strong></div>
+                    <div class="instruction-line">4. Direct API triggers or secure dashboard routing sends verification safely.</div>
+                `;
+            }
+        }
+
+        // Finalize transaction confirmation routines
+        function processPaymentVerification() {
+            if(!selectedGateway) {
+                alert("Aborted: Please establish an active payment gateway choice to allocate clearance tracking.");
+                return;
+            }
+
+            let message = '';
+            if(selectedGateway === 'mpesa') {
+                message = "M-Pesa system alert transmitted! Please complete the transaction to 0113909834. Once confirmed, your technical manifest deployment will activate.";
+            } else if(selectedGateway === 'kcb') {
+                message = "Bank wire configuration log saved! Please finalize payment to KCB Acc: 0117438879. Forward receipt configuration to phantomtech@gmail.com.";
+            } else if(selectedGateway === 'paypal') {
+                message = "PayPal pipeline verified! Remit payment to mosesmulwa69@gmail.com. Verification code confirmation has been deployed.";
+            }
+
+            alert(message);
+            
+            // Wipe invoice contexts clean upon confirmation receipt simulated validation
+            localStorage.removeItem('activeInvoiceQueue');
+            window.location.href = "homepage.html";
+        }
+    </script>
+</body>
+</html>

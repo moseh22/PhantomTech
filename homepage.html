@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantom Tech - Premium Computer Systems & Maintenance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #00d9ff;
+            --accent-cyber: #00ff88;
+            --accent-pink: #ff006e;
+            --accent-warm: #ff6b35;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --admin-bg: #0a0d1a;
+            --border-admin: #1e3a3a;
+            --text-admin-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #0a0e27 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Grid */
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(0, 217, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 255, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            color: var(--primary);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a, .nav-links button {
+            color: var(--text-secondary);
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links button:hover {
+            color: var(--accent);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-trigger {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .cart-trigger:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cart-count {
+            background: var(--accent-pink);
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        .admin-trigger-btn {
+            background: transparent;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .admin-trigger-btn:hover {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.4);
+        }
+
+        /* Main Content Container wrapper for sticky footer spacing */
+        .page-content-wrapper {
+            flex-grow: 1;
+        }
+
+        /* Hero Showcase Section */
+        .hero {
+            padding: 60px 40px 40px 40px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent) 0%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Interactive Filter Matrix */
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: rgba(0, 217, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Catalog Grid Matrix */
+        .catalog-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 40px 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px -10px rgba(0, 217, 255, 0.2);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-goods { background: rgba(0, 217, 255, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+        .badge-services { background: rgba(255, 107, 53, 0.15); color: var(--accent-warm); border: 1px solid var(--accent-warm); }
+
+        .product-category {
+            font-size: 12px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .product-price span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .action-btn {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* --- HIGH TECH FOOTER --- */
+        footer {
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            padding: 30px 40px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-primary);
+        }
+
+        .footer-location span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- SHOPPING CART DRAWER SYSTEM --- */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: #0b1329;
+            border-left: 1px solid var(--border);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            z-index: 100;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .cart-drawer.open { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        .close-cart {
+            background: transparent;
+            border: none;
+            color: var(--accent-pink);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items-list {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item-details h4 { font-size: 14px; margin-bottom: 4px; }
+        .cart-item-details p { font-size: 12px; color: var(--accent); }
+
+        .remove-item-btn {
+            background: transparent;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-total-section {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent-cyber);
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- CONTACT US MODAL SYSTEM --- */
+        .contact-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            z-index: 150;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        .contact-modal-overlay.open { display: flex; }
+
+        .contact-card {
+            background: var(--secondary);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
+        }
+
+        .contact-card h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-details-list {
+            margin: 25px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+
+        .contact-item-row .icon {
+            font-size: 24px;
+            background: rgba(0, 217, 255, 0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid var(--accent);
+        }
+
+        .contact-item-row a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-row a:hover { color: var(--accent-cyber); }
+
+        .close-contact-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* --- ADMIN SYSTEM MODAL OVERLAY --- */
+        .admin-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 13, 26, 0.96);
+            z-index: 200;
+            display: none;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .admin-modal-overlay.open { display: block; }
+
+        .close-admin-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            z-index: 210;
+        }
+
+        .admin-login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .admin-login-card {
+            background: rgba(15, 25, 41, 0.8);
+            border: 2px solid var(--accent-cyber);
+            border-radius: 8px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .admin-login-card h2 { color: var(--accent-cyber); margin-bottom: 8px; font-size: 24px; }
+        .admin-login-card p { color: var(--text-admin-muted); margin-bottom: 30px; font-size: 13px; }
+
+        .admin-form-group { margin-bottom: 20px; }
+        .admin-form-group label { display: block; color: var(--text-admin-muted); font-size: 12px; margin-bottom: 8px; text-transform: uppercase; }
+        
+        .admin-form-group input {
+            width: 100%; padding: 12px 16px; background: rgba(10, 13, 26, 0.5);
+            border: 1px solid var(--accent-cyber); border-radius: 4px; color: var(--text-primary);
+            font-family: 'Courier New', monospace; font-size: 14px;
+        }
+
+        .admin-login-btn {
+            width: 100%; padding: 12px; background: linear-gradient(135deg, var(--accent-cyber), #00cc6a);
+            color: var(--admin-bg); border: none; border-radius: 4px; font-weight: 700; cursor: pointer; text-transform: uppercase;
+        }
+
+        .admin-error-msg {
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444; padding: 12px; border-radius: 4px; margin-bottom: 20px; font-size: 13px; display: none;
+        }
+
+        /* Admin Dashboard System Design */
+        .admin-dashboard { display: none; min-height: 100vh; }
+        .admin-dashboard.active { display: flex; }
+        .sidebar { width: 250px; background: rgba(15, 25, 41, 0.9); border-right: 2px solid var(--accent-cyber); padding: 20px; }
+        .sidebar-logo { color: var(--accent-cyber); font-size: 18px; font-weight: 700; margin-bottom: 30px; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 15px; }
+        .sidebar-menu button {
+            width: 100%; padding: 12px 16px; background: transparent; border: 1px solid var(--border-admin);
+            color: var(--text-admin-muted); cursor: pointer; border-radius: 4px; text-align: left;
+            font-family: 'Courier New', monospace; text-transform: uppercase; font-size: 13px;
+        }
+        .sidebar-menu button.active, .sidebar-menu button:hover { color: var(--accent-cyber); border-color: var(--accent-cyber); }
+        
+        .main-content { flex: 1; padding: 30px; background: var(--admin-bg); }
+        .section { display: none; }
+        .section.active { display: block; }
+        .section h3 { color: var(--accent-cyber); margin-bottom: 20px; font-size: 20px; }
+
+        .form-container { background: rgba(15, 25, 41, 0.6); border: 2px solid var(--border-admin); border-radius: 8px; padding: 25px; }
+        .admin-dashboard .form-group input, .admin-dashboard .form-group textarea, .admin-dashboard .form-group select {
+            width: 100%; padding: 12px 16px; background: rgba(10, 13, 26, 0.5); border: 1px solid var(--border-admin);
+            border-radius: 4px; color: var(--text-primary); font-family: 'Courier New', monospace; margin-top: 8px;
+        }
+        .admin-dashboard .form-group label { color: var(--text-admin-muted); font-size: 12px; margin-top: 15px; display: block; }
+
+        .items-list { background: rgba(15, 25, 41, 0.6); border: 2px solid var(--border-admin); border-radius: 8px; }
+        .item-card { background: rgba(10, 13, 26, 0.5); border-bottom: 1px solid var(--border-admin); padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .item-name { color: var(--accent-cyber); font-weight: 700; }
+        .item-description { color: var(--text-admin-muted); font-size: 12px; }
+        .item-actions button { padding: 6px 12px; background: transparent; border: 1px solid #ef4444; color: #ef4444; border-radius: 3px; cursor: pointer; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: rgba(15, 25, 41, 0.6); border: 2px solid var(--accent-cyber); border-radius: 8px; padding: 20px; }
+        .stat-value { color: var(--accent-cyber); font-size: 32px; font-weight: 700; }
+        .success-msg { background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; color: #10b981; padding: 12px; margin-bottom: 20px; display: none; border-radius: 4px; }
+        .success-msg.show { display: block; }
+
+        .logout-btn {
+            width: 100%; padding: 12px; background: transparent; border: 1px solid var(--accent-pink);
+            color: var(--accent-pink); border-radius: 4px; margin-top: 40px; cursor: pointer; font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            .cart-drawer { width: 100%; right: -100%; }
+            .footer-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">⚡</div>
+            <span>Phantom Tech</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#catalog" onclick="filterCatalog('all')">Explore All</a></li>
+            <li><a href="#goods" onclick="filterCatalog('goods')">Hardware Inventory</a></li>
+            <li><a href="#services" onclick="filterCatalog('services')">PC Maintenance</a></li>
+            <li><button id="openContactBtn">Contact Us</button></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="cart-trigger" id="cartTriggerBtn">
+                🛒 Cart <span class="cart-count" id="cartCountLabel">0</span>
+            </button>
+            <button class="admin-trigger-btn" id="openAdminBtn">Admin Access</button>
+        </div>
+    </nav>
+
+    <div class="page-content-wrapper">
+        <section class="hero">
+            <h1>High-Tier Hardware Engineering & Expert PC Maintenance</h1>
+            <p>Your destination for high-performance processing hardware, premium custom rigs, and clean system optimization engineering.</p>
+        </section>
+
+        <div class="filter-container">
+            <button class="filter-btn active" id="btn-all" onclick="filterCatalog('all')">All Offerings</button>
+            <button class="filter-btn" id="btn-goods" onclick="filterCatalog('goods')">Computer Hardware & Gear</button>
+            <button class="filter-btn" id="btn-services" onclick="filterCatalog('services')">PC Maintenance & Repair</button>
+        </div>
+
+        <main class="catalog-container" id="catalogGrid">
+            </main>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                &copy; Phantom Tech 2026. All rights reserved.
+            </div>
+            <div class="footer-location">
+                📍 Location: <span>Times Tower, Nairobi, Kenya</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="contact-modal-overlay" id="contactModal">
+        <div class="contact-card">
+            <button class="close-contact-btn" id="closeContactBtn">&times;</button>
+            <h2>Connect With Our Tech Lab</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 10px;">Reach out for custom builds, hardware diagnostics, and enterprise inquiries.</p>
+            
+            <div class="contact-details-list">
+                <div class="contact-item-row">
+                    <div class="icon">📞</div>
+                    <div>
+                        <div style="font-size: 12px; color: var(--accent);">Phone Support</div>
+                        <a href="tel:+254113909834">+254 113909834</a>
+                    </div>
+                </div>
+                <div class="contact-item-row">
+                    <div class="icon">✉️</div>
+                    <div>
+                        <div style="font-size: 12px; color: var(--accent);">Email Inquiries</div>
+                        <a href="mailto:phantomtech@gmail.com">phantomtech@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item-row">
+                    <div class="icon">📍</div>
+                    <div>
+                        <div style="font-size: 12px; color: var(--accent);">Lab Station</div>
+                        <span style="color: var(--text-secondary);">Times Tower, Nairobi, Kenya</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Selected Assets</h3>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-items-list" id="cartItemsContainer">
+            </div>
+        <div class="cart-total-section">
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotalLabel">KES 0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="executeCheckout()">Deploy & Request Invoice</button>
+        </div>
+    </div>
+
+    <div class="admin-modal-overlay" id="adminModalOverlay">
+        <button class="close-admin-btn" id="closeAdminBtn">X CLOSE PANEL</button>
+
+        <div class="admin-login-screen" id="adminScreenContainer">
+            <div class="admin-login-card">
+                <h2>Admin Login</h2>
+                <p>Phantom Tech Administration Panel</p>
+                <div class="admin-error-msg" id="adminErrorMsg"></div>
+                <form id="adminLoginForm">
+                    <div class="admin-form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail" placeholder="mosesmulwa69@gmail.com" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" placeholder="••••" required>
+                    </div>
+                    <button type="submit" class="admin-login-btn">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="admin-dashboard" id="adminDashboard">
+            <div class="sidebar">
+                <div class="sidebar-logo">PHANTOM TECH ADMIN</div>
+                <ul class="sidebar-menu">
+                    <li><button data-section="dashboard" class="menu-btn active">Dashboard</button></li>
+                    <li><button data-section="items" class="menu-btn">Manage Catalog</button></li>
+                </ul>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+
+            <div class="main-content">
+                <div class="section active" id="dashboard">
+                    <h3>Dashboard Overview</h3>
+                    <div class="success-msg" id="successMsg"></div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Catalog Items</div>
+                            <div class="stat-value" id="totalItemsCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section" id="items">
+                    <h3>Manage Offerings</h3>
+                    <div class="form-container" style="margin-bottom: 30px;">
+                        <h4 style="color: var(--accent-cyber); margin-bottom: 15px;">Add New Gear or Service</h4>
+                        <form id="itemForm">
+                            <div class="admin-form-group">
+                                <label>Asset Name</label>
+                                <input type="text" id="itemName" placeholder="e.g., Core i9 Processor" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Description</label>
+                                <textarea id="itemDescription" style="width:100%; height:80px; background:rgba(10,13,26,0.5); border:1px solid var(--border-admin); color:white; padding:10px; border-radius:4px;" required></textarea>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Price (KES)</label>
+                                <input type="number" id="itemPrice" placeholder="0.00" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label>Type Classification</label>
+                                <select id="itemCategory" style="width:100%; padding:12px; background:#0a0d1a; color:white; border:1px solid var(--border-admin);" required>
+                                    <option value="goods">Hardware Goods</option>
+                                    <option value="services">Core Service</option>
+                                </select>
+                            </div>
+                            <button type="submit" style="padding:12px 24px; background:var(--accent-cyber); border:none; margin-top:15px; font-weight:bold; cursor:pointer;">Inject into Grid</button>
+                        </form>
+                    </div>
+
+                    <h4>Active Components</h4>
+                    <div class="items-list" id="adminItemsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Seed Catalog Data (Computer Hardware & Professional PC Maintenance)
+        const baselineSeed = [
+            { id: 1, name: "Intel Core i9-14900K Processor", type: "goods", price: "84500", desc: "24 Cores (8 P-cores + 16 E-cores) desktop processor with up to 6.0 GHz max turbo speeds." },
+            { id: 2, name: "NVIDIA RTX 4070 Ti Super 16GB", type: "goods", price: "128000", desc: "Ada Lovelace architecture graphic processing engine running ultra-fast G6X memory pipelines." },
+            { id: 3, name: "Corsair Vengeance 32GB DDR5 RAM", type: "goods", price: "19500", desc: "6000MHz high frequency dual-channel desktop storage system optimized heavily for Intel platforms." },
+            { id: 4, name: "Samsung 990 PRO NVMe M.2 SSD 2TB", type: "goods", price: "26000", desc: "PCIe Gen 4 read execution rates spiking up to 7450 MB/s for near-instant system responses." },
+            { id: 5, name: "Full PC Internal Dust Cleanse & Re-paste", type: "services", price: "3500", desc: "Deep thermal infrastructure renewal. Disassembly, full dust clearing, and premium thermal grease replacement." },
+            { id: 6, name: "Advanced Windows Operating System Recovery", type: "services", price: "2500", desc: "Complete storage verification, clean OS installation, custom calibrations, and data pipeline recovery." },
+            { id: 7, name: "Custom Desktop Build & Wire Rigging", type: "services", price: "5000", desc: "Component architecture layout assembly from ground zero with neat, custom cable routing schemes." },
+            { id: 8, name: "Malware Cleanse & Firmware Security Patching", type: "services", price: "3000", desc: "Isolation of background software threats, registry cleanup, security shielding, and motherboard bios updates." }
+        ];
+
+        // Storage initialization arrays
+        let catalogItems = JSON.parse(localStorage.getItem('techCatalog')) || baselineSeed;
+        let clientCart = [];
+
+        // Application Render Engine Loop
+        function renderDisplayCatalog(filterType = 'all') {
+            const container = document.getElementById('catalogGrid');
+            container.innerHTML = '';
+
+            const activeSet = filterType === 'all' ? catalogItems : catalogItems.filter(i => i.type === filterType);
+
+            if(activeSet.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:var(--text-secondary);">No products or services found in this layer.</div>`;
+                return;
+            }
+
+            activeSet.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <span class="product-badge ${item.type === 'goods' ? 'badge-goods' : 'badge-services'}">${item.type === 'goods' ? 'Hardware' : 'Maintenance'}</span>
+                    <div>
+                        <div class="product-category">${item.type === 'goods' ? 'Hardware Component' : 'Technical Support'}</div>
+                        <h3 class="product-name">${item.name}</h3>
+                        <p class="product-description">${item.desc}</p>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price"><span>KES</span> ${Number(item.price).toLocaleString()}</div>
+                        <button class="action-btn" onclick="addAssetToCart(${item.id})">Acquire</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCatalog(type) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            const matchedBtn = document.getElementById(`btn-${type}`);
+            if (matchedBtn) matchedBtn.classList.add('active');
+            renderDisplayCatalog(type);
+        }
+
+        // Contact Modal Systems Configuration
+        document.getElementById('openContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.add('open'));
+        document.getElementById('closeContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.remove('open'));
+        window.addEventListener('click', (e) => {
+            if(e.target === document.getElementById('contactModal')) document.getElementById('contactModal').classList.remove('open');
+        });
+
+        // Cart Drawer Operations
+        document.getElementById('cartTriggerBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.add('open'));
+        document.getElementById('closeCartBtn').addEventListener('click', () => document.getElementById('cartDrawer').classList.remove('open'));
+
+        function addAssetToCart(id) {
+            const asset = catalogItems.find(i => i.id === id);
+            if(asset) {
+                clientCart.push(asset);
+                updateCartUI();
+            }
+        }
+
+        function removeCartElement(index) {
+            clientCart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCountLabel').textContent = clientCart.length;
+            const container = document.getElementById('cartItemsContainer');
+            container.innerHTML = '';
+
+            let accumulativeSum = 0;
+            clientCart.forEach((item, index) => {
+                accumulativeSum += Number(item.price);
+                const block = document.createElement('div');
+                block.className = 'cart-item';
+                block.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>KES ${Number(item.price).toLocaleString()}</p>
+                    </div>
+                    <button class="remove-item-btn" onclick="removeCartElement(${index})">Purge</button>
+                `;
+                container.appendChild(block);
+            });
+
+            document.getElementById('cartTotalLabel').textContent = `KES ${accumulativeSum.toLocaleString()}`;
+        }
+
+        // CONNECT HOMEPAGE OUTBOUND DEPLOYMENT STATE TO THE INVOICE GENERATOR MAPPED ENGINE
+        function executeCheckout() {
+            if(clientCart.length === 0) {
+                alert("Your deployment manifest is empty.");
+                return;
+            }
+            
+            // Serialize items into localStorage memory matrix
+            localStorage.setItem('activeInvoiceQueue', JSON.stringify(clientCart));
+            
+            // Clean interface variables
+            clientCart = [];
+            updateCartUI();
+            document.getElementById('cartDrawer').classList.remove('open');
+            
+            // Complete routing execution hand-off directly to custom invoice system
+            window.location.href = 'invoice.html';
+        }
+
+        /* --- ADMIN INTEGRATION MODULE SYSTEM --- */
+        const ADMIN_EMAIL = 'mosesmulwa69@gmail.com';
+        const ADMIN_PASSWORD = '1234';
+
+        document.getElementById('openAdminBtn').addEventListener('click', () => document.getElementById('adminModalOverlay').classList.add('open'));
+        document.getElementById('closeAdminBtn').addEventListener('click', () => document.getElementById('adminModalOverlay').classList.remove('open'));
+
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (document.getElementById('adminEmail').value === ADMIN_EMAIL && document.getElementById('adminPassword').value === ADMIN_PASSWORD) {
+                document.getElementById('adminScreenContainer').style.display = 'none';
+                document.getElementById('adminDashboard').classList.add('active');
+                syncAdminDashboard();
+            } else {
+                document.getElementById('adminErrorMsg').textContent = 'Access Denied: Invalid credentials.';
+                document.getElementById('adminErrorMsg').style.display = 'block';
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.getElementById('adminScreenContainer').style.display = 'flex';
+            document.getElementById('adminLoginForm').reset();
+            document.getElementById('adminErrorMsg').style.display = 'none';
+        });
+
+        document.getElementById('itemForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const payload = {
+                id: Date.now(),
+                name: document.getElementById('itemName').value,
+                desc: document.getElementById('itemDescription').value,
+                price: document.getElementById('itemPrice').value,
+                type: document.getElementById('itemCategory').value
+            };
+            catalogItems.push(payload);
+            localStorage.setItem('techCatalog', JSON.stringify(catalogItems));
+            this.reset();
+            syncAdminDashboard();
+            renderDisplayCatalog();
+            
+            const msg = document.getElementById('successMsg');
+            msg.textContent = "Asset injected successfully into catalog matrix!";
+            msg.classList.add('show');
+            setTimeout(() => msg.classList.remove('show'), 3000);
+        });
+
+        function dropAdminCatalogItem(id) {
+            if(confirm('Purge this asset from public view?')) {
+                catalogItems = catalogItems.filter(i => i.id !== id);
+                localStorage.setItem('techCatalog', JSON.stringify(catalogItems));
+                syncAdminDashboard();
+                renderDisplayCatalog();
+            }
+        }
+
+        function syncAdminDashboard() {
+            document.getElementById('totalItemsCount').textContent = catalogItems.length;
+            const listContainer = document.getElementById('adminItemsList');
+            
+            if(catalogItems.length === 0) {
+                listContainer.innerHTML = '<div style="padding:20px; color:var(--text-admin-muted);">Catalog is empty.</div>';
+                return;
+            }
+
+            listContainer.innerHTML = catalogItems.map(item => `
+                <div class="item-card">
+                    <div>
+                        <span class="item-name">${item.name}</span>
+                        <div class="item-description">[${item.type.toUpperCase()}] - KES ${Number(item.price).toLocaleString()}</div>
+                    </div>
+                    <button onclick="dropAdminCatalogItem(${item.id})">Purge</button>
+                </div>
+            `).join('');
+        }
+
+        // Initialize Runtime Execution
+        renderDisplayCatalog();
+    </script>
+</body>
+</html>

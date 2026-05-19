@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantom Tech </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0d1a;
+            --secondary: #0f1929;
+            --accent-neon: #00ff88;
+            --accent-pink: #ff006e;
+            --accent-blue: #00bfff;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #1e3a3a;
+        }
+
+        body {
+            font-family: 'Courier New', 'Space Mono', monospace;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Circuit Board Background */
+        .circuit-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                linear-gradient(0deg, transparent 24%, rgba(0, 255, 136, 0.02) 25%, rgba(0, 255, 136, 0.02) 26%, transparent 27%, transparent 74%, rgba(0, 255, 136, 0.02) 75%, rgba(0, 255, 136, 0.02) 76%, transparent 77%, transparent);
+            background-size: 80px 80px;
+        }
+
+        /* Neon glow orbs */
+        .tech-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.15;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        .tech-orb-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--accent-neon);
+            top: -100px;
+            right: -100px;
+            animation: float-tech 15s ease-in-out infinite;
+        }
+
+        .tech-orb-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-pink);
+            bottom: -50px;
+            left: 5%;
+            animation: float-tech 20s ease-in-out infinite reverse;
+        }
+
+        .tech-orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            top: 50%;
+            right: 10%;
+            animation: float-tech 18s ease-in-out infinite;
+        }
+
+        @keyframes float-tech {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-40px, 40px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.25; }
+        }
+
+        /* Digital lines */
+        .digital-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--accent-neon), transparent);
+            opacity: 0.1;
+            animation: pulse-line 3s ease-in-out infinite;
+        }
+
+        .line-1 {
+            width: 200%;
+            height: 1px;
+            top: 25%;
+            left: -50%;
+            animation-delay: 0s;
+        }
+
+        .line-2 {
+            width: 200%;
+            height: 1px;
+            top: 50%;
+            left: -50%;
+            animation-delay: 0.5s;
+        }
+
+        .line-3 {
+            width: 200%;
+            height: 1px;
+            top: 75%;
+            left: -50%;
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse-line {
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.2; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 13, 26, 0.8);
+            border-bottom: 2px solid var(--accent-neon);
+            animation: slideDown 0.6s ease-out;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-neon);
+            text-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+        }
+
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-neon), var(--accent-blue));
+            border: 2px solid var(--accent-neon);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .nav-links.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::before {
+            content: '> ';
+            color: var(--accent-neon);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: ' <';
+            color: var(--accent-neon);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a:hover::after {
+            opacity: 1;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-neon);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .nav-buttons.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--accent-neon);
+            border-radius: 2px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: transparent;
+            color: var(--accent-neon);
+            font-family: 'Courier New', monospace;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .nav-btn-signup {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .nav-btn-signup:hover {
+            background: rgba(255, 0, 110, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+            text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: auto;
+            padding: 60px 40px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 136, 0.02) 0px,
+                rgba(0, 255, 136, 0.02) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            border-radius: 2px;
+            color: var(--accent-blue);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.1s;
+            animation-fill-mode: both;
+            box-shadow: inset 0 0 15px rgba(0, 191, 255, 0.2);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.2s;
+            animation-fill-mode: both;
+            color: var(--accent-neon);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .hero h1 .brand {
+            color: var(--accent-pink);
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5), 0 0 40px rgba(255, 0, 110, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: var(--accent-blue);
+            margin-bottom: 4px;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.3s;
+            animation-fill-mode: both;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.2);
+            letter-spacing: 2px;
+        }
+
+        .hero-motto {
+            font-size: 20px;
+            color: var(--accent-neon);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.4s;
+            animation-fill-mode: both;
+            text-shadow: 0 0 5px rgba(0, 255, 136, 0.2);
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.5s;
+            animation-fill-mode: both;
+            letter-spacing: 1px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.6s ease-out;
+            animation-delay: 0.6s;
+            animation-fill-mode: both;
+            margin-top: 12px;
+        }
+
+        .cta-btn {
+            padding: 14px 36px;
+            border: 2px solid var(--accent-neon);
+            border-radius: 2px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            color: var(--accent-neon);
+            font-family: 'Courier New', monospace;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-neon);
+            z-index: -1;
+            transition: left 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            color: var(--primary);
+            text-shadow: none;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6), inset 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .cta-btn:hover::before {
+            left: 0;
+        }
+
+        .cta-btn-secondary {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .cta-btn-secondary::before {
+            background: var(--accent-pink);
+        }
+
+        .cta-btn-secondary:hover {
+            color: var(--primary);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6), inset 0 0 20px rgba(255, 0, 110, 0.2);
+        }
+
+        /* Features Section */
+        .features-section {
+            display: none;
+        }
+
+        .features-section.visible {
+            display: none;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            color: var(--accent-neon);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: rgba(15, 25, 41, 0.6);
+            border: 2px solid var(--accent-neon);
+            border-radius: 2px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: scaleIn 0.6s ease-out;
+            animation-fill-mode: both;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.4), inset 0 0 20px rgba(255, 0, 110, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Products Section */
+        .products-section {
+            display: none;
+        }
+
+        .products-section.visible {
+            display: none;
+        }
+
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .product-card {
+            background: rgba(15, 25, 41, 0.6);
+            border: 2px solid var(--border);
+            border-radius: 2px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.1);
+        }
+
+        .product-card:hover {
+            border-color: var(--accent-neon);
+            background: rgba(15, 25, 41, 0.9);
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
+        }
+
+        .product-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .product-card h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--accent-neon);
+            letter-spacing: 1px;
+        }
+
+        .product-card p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* Footer */
+        footer {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 80px 20px 20px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .features-section,
+            .products-section {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Tech Background Elements -->
+    <div class="circuit-background"></div>
+    <div class="digital-lines">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="line line-3"></div>
+    </div>
+    <div class="tech-orb tech-orb-1"></div>
+    <div class="tech-orb tech-orb-2"></div>
+    <div class="tech-orb tech-orb-3"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <div class="nav-logo-icon">👻</div>
+            <span>PHANTOM TECH ORGANISATION</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#products">PRODUCTS</a></li>
+            <li><a href="#features">FEATURES</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <div class="nav-buttons" id="navButtons">
+            <a href="member.html" class="nav-btn">LOGIN</a>
+            <a href="member.html" class="nav-btn nav-btn-signup">SIGN UP</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">> PREMIUM ACCESSORIES  <</div>
+            <h1>Phantom Tech <span class="brand">Organisation</span></h1>
+            <p class="hero-motto">WE'RE THE BEST ONE</p>
+            <p class="hero-description">
+                Experience cutting-edge computer accessories engineered for maximum performance. Premium peripherals, advanced components, and innovative tech solutions for professionals and businesses across Kenya.
+            </p>
+            <div class="cta-buttons">
+                <button id="getStartedBtn" class="cta-btn">GET STARTED</button>
+                <a href="member.html" class="cta-btn cta-btn-secondary">SIGN UP NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="featuresSection">
+        <h2 class="section-title">_ WHY CHOOSE PHANTOM TECH? _</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>ULTRA FAST</h3>
+                <p>Lightning-fast processing and instant delivery. Experience zero-lag performance across all products.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>SECURE</h3>
+                <p>Military-grade encryption and advanced security protocols protect your data at all times.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>PREMIUM QUALITY</h3>
+                <p>Handpicked components and top-tier manufacturers ensure unmatched durability and performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="productsSection">
+        <div class="products-container">
+            <h2 class="section-title">_ FEATURED CATEGORIES _</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🖱️</div>
+                    <h4>GAMING MICE</h4>
+                    <p>Pro-grade precision for competitive edge</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">⌨️</div>
+                    <h4>MECHANICAL KEYBOARDS</h4>
+                    <p>Tactile perfection with custom switches</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🎧</div>
+                    <h4>AUDIO SOLUTIONS</h4>
+                    <p>Crystal-clear sound with immersive depth</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">📺</div>
+                    <h4>MONITORS & DISPLAYS</h4>
+                    <p>Ultra-high resolution visual experience</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔌</div>
+                    <h4>CABLES & ADAPTERS</h4>
+                    <p>Premium connectors for seamless flow</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🖥️</div>
+                    <h4>DESKTOP ACCESSORIES</h4>
+                    <p>Optimize your workspace setup</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">[ © PHANTOM TECH 2026 ]</div>
+            <div class="footer-divider"></div>
+            <div class="footer-text">PREMIUM ACCESSORIES | QUALITY CERTIFIED | 24/7 SUPPORT</div>
+        </div>
+    </footer>
+
+    <script>
+        // Get elements
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const featuresSection = document.getElementById('featuresSection');
+        const productsSection = document.getElementById('productsSection');
+        const navLinks = document.getElementById('navLinks');
+        const navButtons = document.getElementById('navButtons');
+
+        // Get Started button click handler
+        getStartedBtn.addEventListener('click', function() {
+            featuresSection.classList.add('visible');
+            productsSection.classList.add('visible');
+            navLinks.classList.add('visible');
+            navButtons.classList.add('visible');
+            
+            getStartedBtn.textContent = 'EXPLORE MORE';
+            
+            setTimeout(() => {
+                featuresSection.scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .product-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
